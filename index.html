@@ -1,0 +1,1858 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Sen Soy · Соевый соус Классический</title>
+<style>
+:root {
+  --bg: #fafaf9;
+  --bg-card: #ffffff;
+  --ink: #0a0a0a;
+  --ink-2: #525252;
+  --ink-3: #a3a3a3;
+  --line: #e7e5e4;
+  --line-strong: #d6d3d1;
+  --accent-brand: #c8102e;
+  --gold: #f59e0b;
+  --green: #16a34a;
+  --red: #dc2626;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(15, 15, 15, 0.04), 0 1px 1px rgba(15, 15, 15, 0.03);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 28px 96px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.topbar-brand .logo {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: var(--accent-brand);
+  color: #fff;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0;
+}
+.topbar-meta {
+  display: flex; gap: 16px;
+  font-size: 12px; color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.topbar-meta span strong { color: var(--ink-2); font-weight: 500; }
+
+/* hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  margin-bottom: 64px;
+}
+.hero h1 {
+  font-size: 44px;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.hero p.lede {
+  font-size: 17px;
+  color: var(--ink-2);
+  max-width: 38ch;
+  margin: 0 0 28px;
+}
+.hero .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: var(--accent-brand);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.hero .pill::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--accent-brand);
+  border-radius: 999px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  align-self: end;
+}
+.kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.kpi-value {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-suffix { color: var(--ink-3); font-size: 18px; font-weight: 500; margin-left: 2px; }
+.kpi-trend {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* section */
+section { margin-bottom: 64px; }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 22px;
+}
+.section-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.section-head .hint {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* platform grid */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.platform-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.platform-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent);
+}
+.platform-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 15, 15, 0.06);
+}
+.platform-card-empty { opacity: 0.55; }
+.platform-card header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+}
+.platform-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.platform-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.platform-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+.pm-num {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.pm-suffix { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+.pm-label {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+.dist { display: flex; flex-direction: column; gap: 6px; }
+.dist-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 60px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.dist-star { font-weight: 500; color: var(--ink-2); }
+.dist-track {
+  height: 7px; background: var(--line);
+  border-radius: 999px; overflow: hidden;
+}
+.dist-fill { height: 100%; transition: width 0.4s ease; }
+.dist-num { text-align: right; font-weight: 500; color: var(--ink-2); }
+.dist-pct { color: var(--ink-3); margin-left: 4px; font-weight: 400; }
+
+.platform-link {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.platform-link:hover { text-decoration: underline; }
+.platform-link-empty { color: var(--ink-3); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+/* rating grand block */
+.rating-grand {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 80px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.bar-label { font-weight: 500; font-size: 13px; color: var(--ink-2); }
+.bar-track { height: 14px; background: var(--line); border-radius: 999px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; }
+.bar-stack { display: flex; height: 100%; border-radius: 999px; overflow: hidden; }
+.bar-seg { height: 100%; transition: width 0.4s ease; }
+.bar-5 { background: linear-gradient(90deg, #16a34a, #22c55e); }
+.bar-4 { background: linear-gradient(90deg, #65a30d, #84cc16); }
+.bar-3 { background: linear-gradient(90deg, #ca8a04, #eab308); }
+.bar-2 { background: linear-gradient(90deg, #ea580c, #f97316); }
+.bar-1 { background: linear-gradient(90deg, #b91c1c, #dc2626); }
+.bar-num {
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bar-pct { color: var(--ink-3); margin-left: 6px; font-size: 11px; }
+
+/* aspects (категории) */
+.aspect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.aspect-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.aspect-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.aspect-card.mood-good::before { background: linear-gradient(90deg, #16a34a, #22c55e); }
+.aspect-card.mood-mixed::before { background: linear-gradient(90deg, #84cc16, #eab308); }
+.aspect-card.mood-warn::before { background: linear-gradient(90deg, #f97316, #ea580c); }
+.aspect-card.mood-bad::before { background: linear-gradient(90deg, #dc2626, #b91c1c); }
+.aspect-card header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.aspect-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.aspect-mood {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f5f5f4;
+  color: var(--ink-2);
+}
+.mood-good .aspect-mood { background: #dcfce7; color: #166534; }
+.mood-mixed .aspect-mood { background: #fef9c3; color: #854d0e; }
+.mood-warn .aspect-mood { background: #ffedd5; color: #9a3412; }
+.mood-bad .aspect-mood { background: #fee2e2; color: #991b1b; }
+.aspect-stack {
+  display: flex; height: 8px;
+  background: var(--line);
+  border-radius: 999px; overflow: hidden;
+  margin-bottom: 8px;
+}
+.aspect-seg { height: 100%; }
+.aspect-seg.pos { background: #22c55e; }
+.aspect-seg.neu { background: #d4d4d8; }
+.aspect-seg.neg { background: #dc2626; }
+.aspect-numbers {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+.aspect-num { font-weight: 600; }
+.aspect-num.pos { color: #16a34a; }
+.aspect-num.neu { color: var(--ink-3); }
+.aspect-num.neg { color: #dc2626; }
+.aspect-total { color: var(--ink-3); margin-left: auto; font-weight: 400; }
+.aspects-wrap { display: flex; flex-direction: column; gap: 12px; }
+.aspects-header {
+  font-size: 12px;
+  color: var(--ink-3);
+  padding: 6px 10px;
+  background: #f5f4f2;
+  border-radius: 6px;
+  border-left: 3px solid var(--ink-3);
+}
+.aspects-hint b { color: var(--ink-1); font-weight: 700; }
+.aspect-split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #f8f7f5;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.split-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.split-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.split-avg {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+.split-n { font-size: 9px; color: var(--ink-3); }
+.split-arrow {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.delta-up { background: #dcfce7; color: #166534; }
+.delta-down { background: #fee2e2; color: #991b1b; }
+.delta-flat, .delta-neutral { background: #f1f5f9; color: var(--ink-3); }
+.aspect-quotes { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.aspect-quote {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border-left: 3px solid var(--line);
+  background: #fafaf9;
+}
+.aspect-quote-pos { border-left-color: #22c55e; background: #f0fdf4; }
+.aspect-quote-neg { border-left-color: #dc2626; background: #fef2f2; }
+.aspect-q-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.aspect-q-badge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.aspect-q-stars { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
+.aspect-q-date { font-variant-numeric: tabular-nums; }
+.aspect-q-link {
+  margin-left: auto;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--accent-brand);
+}
+.aspect-q-link:hover { text-decoration: underline; }
+.aspect-q-link-empty { color: var(--ink-3); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.aspect-q-text { white-space: pre-line; }
+.aspect-quote-empty { color: var(--ink-3); font-size: 11px; font-style: italic; margin-top: 8px; }
+.empty-hint { color: var(--ink-3); font-style: italic; padding: 16px; }
+
+.rating-grand-side {
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.rating-grand-side .big {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rating-grand-side .big sup { font-size: 22px; color: var(--ink-3); font-weight: 500; vertical-align: top; }
+.rating-grand-side .big-stars {
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+.rating-grand-side .big-meta {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* volumes */
+.vol-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-variant-numeric: tabular-nums;
+}
+.vol-table th, .vol-table td {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 13px;
+}
+.vol-table thead th {
+  background: #fafafa;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--ink-3);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+.vol-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.vol-label { font-weight: 600; font-size: 14px; }
+.vol-total { font-weight: 600; text-align: right; }
+.vol-cell { font-weight: 500; text-align: center; }
+.vol-cell.vol-zero { color: var(--ink-3); font-weight: 400; }
+.vol-table th:not(:first-child), .vol-table td:not(:first-child) { text-align: center; }
+.vol-table th:last-child, .vol-table td:last-child { text-align: right; }
+.th-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* monthly chart */
+.spark {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.spark-svg { width: 100%; height: auto; display: block; }
+.spark-legend {
+  display: flex;
+  gap: 22px;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.leg {
+  display: inline-block;
+  width: 14px; height: 8px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.leg-bar { background: #c8102e; opacity: 0.85; }
+.leg-line { background: #0f172a; height: 2px; border-radius: 999px; }
+
+/* feed */
+.feed-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+.chip:hover { border-color: var(--line-strong); }
+.chip.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.chip[data-rating]::before { content: "★ "; color: var(--gold); margin-right: 2px; font-size: 11px; }
+.chip.active[data-rating]::before { color: var(--gold); }
+
+.feed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.review {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.review-badge {
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.stars {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.stars-empty { color: var(--line-strong); }
+.review-date { font-variant-numeric: tabular-nums; }
+.review-sku {
+  margin-left: auto;
+  background: #f5f5f4;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.review-text { margin: 0 0 6px; font-size: 14px; color: var(--ink); white-space: pre-line; }
+.review-pros, .review-cons {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.review-pros span { color: var(--green); font-weight: 600; }
+.review-cons span { color: var(--red); font-weight: 600; }
+.review-empty { color: var(--ink-3); font-style: italic; margin: 0; font-size: 13px; }
+.review-source {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ink-3);
+  text-decoration: none;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.review-source:hover { color: var(--accent-brand); text-decoration: underline; }
+
+.vol-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed var(--accent);
+  padding-bottom: 1px;
+}
+.vol-link:hover { color: var(--accent); }
+
+footer {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; }
+  .hero h1 { font-size: 34px; }
+  .platform-grid { grid-template-columns: repeat(2, 1fr); }
+  .rating-grand { grid-template-columns: 1fr; }
+  .rating-grand-side { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 24px; }
+  .feed { grid-template-columns: 1fr; }
+  .aspect-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .shell { padding: 24px 18px 60px; }
+  .hero h1 { font-size: 28px; }
+  .platform-grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr; }
+  .aspect-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="logo">SS</div>
+      <div>Sen Soy · обзор отзывов</div>
+    </div>
+    <div class="topbar-meta">
+      <span><strong>1 877</strong> отзывов</span>
+      <span><strong>4/4</strong> площадок</span>
+      <span>обновлено 08.04.2026 22:39</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <span class="pill">Минимальный прогон</span>
+      <h1>Sen Soy · Соевый соус Классический</h1>
+      <p class="lede">Линейка SKU · обзор отзывов с 4 площадок. SKU 1 л — единственный в линейке, по которому удалось собрать отзывы со всех четырёх площадок.</p>
+      <p class="lede" style="font-size:14px">
+        <strong style="color:var(--ink)">Флагман 1 л:</strong>
+        212 отзывов · средний 4.05 ★ · 4/4 площадок.
+      </p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Средняя оценка</div>
+        <div class="kpi-value">4.60<span class="kpi-suffix">/5</span></div>
+        <div class="kpi-trend">89% оценок 4–5 ★</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Всего отзывов</div>
+        <div class="kpi-value">1 877</div>
+        <div class="kpi-trend">по всей линейке Classic</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Доля 5 ★</div>
+        <div class="kpi-value">86<span class="kpi-suffix">%</span></div>
+        <div class="kpi-trend">1 619 максимальных оценок</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Площадок</div>
+        <div class="kpi-value">4<span class="kpi-suffix">/4</span></div>
+        <div class="kpi-trend">WB · Ozon · ЯМ · Перекрёсток</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Площадки</h2>
+      <span class="hint">средняя оценка, объём и распределение</span>
+    </div>
+    <div class="platform-grid">
+      
+    <article class="platform-card" style="--accent:#cb11ab">
+      <header>
+        <span class="platform-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <h3>Wildberries</h3>
+      </header>
+      <div class="platform-metrics">
+        <div class="pm">
+          <div class="pm-num">1 687</div>
+          <div class="pm-label">отзывов</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">4.70<span class="pm-suffix"> ★</span></div>
+          <div class="pm-label">средний</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">90<span class="pm-suffix">%</span></div>
+          <div class="pm-label">доля</div>
+        </div>
+      </div>
+      <div class="dist">
+        <div class="dist-row"><span class="dist-star">5★</span><div class="dist-track"><div class="dist-fill" style="width:88.6%; background:#cb11ab"></div></div><span class="dist-num">1 495<span class="dist-pct">89%</span></span></div><div class="dist-row"><span class="dist-star">4★</span><div class="dist-track"><div class="dist-fill" style="width:3.1%; background:#cb11ab"></div></div><span class="dist-num">52<span class="dist-pct">3%</span></span></div><div class="dist-row"><span class="dist-star">3★</span><div class="dist-track"><div class="dist-fill" style="width:2.4%; background:#cb11ab"></div></div><span class="dist-num">41<span class="dist-pct">2%</span></span></div><div class="dist-row"><span class="dist-star">2★</span><div class="dist-track"><div class="dist-fill" style="width:1.1%; background:#cb11ab"></div></div><span class="dist-num">18<span class="dist-pct">1%</span></span></div><div class="dist-row"><span class="dist-star">1★</span><div class="dist-track"><div class="dist-fill" style="width:4.8%; background:#cb11ab"></div></div><span class="dist-num">81<span class="dist-pct">5%</span></span></div>
+      </div>
+      <a class="platform-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">открыть карточку →</a>
+    </article>
+    
+    <article class="platform-card" style="--accent:#005bff">
+      <header>
+        <span class="platform-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <h3>Ozon</h3>
+      </header>
+      <div class="platform-metrics">
+        <div class="pm">
+          <div class="pm-num">117</div>
+          <div class="pm-label">отзывов</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">2.91<span class="pm-suffix"> ★</span></div>
+          <div class="pm-label">средний</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">6<span class="pm-suffix">%</span></div>
+          <div class="pm-label">доля</div>
+        </div>
+      </div>
+      <div class="dist">
+        <div class="dist-row"><span class="dist-star">5★</span><div class="dist-track"><div class="dist-fill" style="width:44.4%; background:#005bff"></div></div><span class="dist-num">52<span class="dist-pct">44%</span></span></div><div class="dist-row"><span class="dist-star">4★</span><div class="dist-track"><div class="dist-fill" style="width:3.4%; background:#005bff"></div></div><span class="dist-num">4<span class="dist-pct">3%</span></span></div><div class="dist-row"><span class="dist-star">3★</span><div class="dist-track"><div class="dist-fill" style="width:1.7%; background:#005bff"></div></div><span class="dist-num">2<span class="dist-pct">2%</span></span></div><div class="dist-row"><span class="dist-star">2★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#005bff"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">1★</span><div class="dist-track"><div class="dist-fill" style="width:50.4%; background:#005bff"></div></div><span class="dist-num">59<span class="dist-pct">50%</span></span></div>
+      </div>
+      <a class="platform-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">открыть карточку →</a>
+    </article>
+    
+    <article class="platform-card" style="--accent:#fcdb15">
+      <header>
+        <span class="platform-badge" style="background:#fcdb15; color:#1a1a1a">ЯМ</span>
+        <h3>Яндекс Маркет</h3>
+      </header>
+      <div class="platform-metrics">
+        <div class="pm">
+          <div class="pm-num">55</div>
+          <div class="pm-label">отзывов</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">5.00<span class="pm-suffix"> ★</span></div>
+          <div class="pm-label">средний</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">3<span class="pm-suffix">%</span></div>
+          <div class="pm-label">доля</div>
+        </div>
+      </div>
+      <div class="dist">
+        <div class="dist-row"><span class="dist-star">5★</span><div class="dist-track"><div class="dist-fill" style="width:100.0%; background:#fcdb15"></div></div><span class="dist-num">55<span class="dist-pct">100%</span></span></div><div class="dist-row"><span class="dist-star">4★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#fcdb15"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">3★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#fcdb15"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">2★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#fcdb15"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">1★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#fcdb15"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div>
+      </div>
+      <a class="platform-link" href="https://market.yandex.ru/card/soyevyy-sous-prb-organicheskiy-2-sht-po-150-ml-kitay/103759065132?ym_product_id=1780749997&amp;ym_sku_id=102670884307" target="_blank" rel="noopener">открыть карточку →</a>
+    </article>
+    
+    <article class="platform-card" style="--accent:#00ad48">
+      <header>
+        <span class="platform-badge" style="background:#00ad48; color:#ffffff">Перекр.</span>
+        <h3>Перекрёсток</h3>
+      </header>
+      <div class="platform-metrics">
+        <div class="pm">
+          <div class="pm-num">18</div>
+          <div class="pm-label">отзывов</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">4.78<span class="pm-suffix"> ★</span></div>
+          <div class="pm-label">средний</div>
+        </div>
+        <div class="pm">
+          <div class="pm-num">1<span class="pm-suffix">%</span></div>
+          <div class="pm-label">доля</div>
+        </div>
+      </div>
+      <div class="dist">
+        <div class="dist-row"><span class="dist-star">5★</span><div class="dist-track"><div class="dist-fill" style="width:94.4%; background:#00ad48"></div></div><span class="dist-num">17<span class="dist-pct">94%</span></span></div><div class="dist-row"><span class="dist-star">4★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#00ad48"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">3★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#00ad48"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">2★</span><div class="dist-track"><div class="dist-fill" style="width:0.0%; background:#00ad48"></div></div><span class="dist-num">0<span class="dist-pct">0%</span></span></div><div class="dist-row"><span class="dist-star">1★</span><div class="dist-track"><div class="dist-fill" style="width:5.6%; background:#00ad48"></div></div><span class="dist-num">1<span class="dist-pct">6%</span></span></div>
+      </div>
+      <a class="platform-link" href="https://web.archive.org/web/2025/https://www.vprok.ru/product/sen-soy-sen-soy-sous-klassicheskiy-soevyy-1l--308676" target="_blank" rel="noopener">открыть карточку →</a>
+    </article>
+    
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Распределение оценок</h2>
+      <span class="hint">все SKU линейки Classic</span>
+    </div>
+    <div class="rating-grand">
+      <div>
+        
+        <div class="bar-row">
+          <span class="bar-label">5 ★</span>
+          <div class="bar-track"><div class="bar-stack" style="width:86.3%"><div class="bar-seg" style="width:92.34%; background:#cb11ab" title="Wildberries: 1495"></div><div class="bar-seg" style="width:3.21%; background:#005bff" title="Ozon: 52"></div><div class="bar-seg" style="width:3.40%; background:#fcdb15" title="Яндекс Маркет: 55"></div><div class="bar-seg" style="width:1.05%; background:#00ad48" title="Перекрёсток: 17"></div></div></div>
+          <span class="bar-num">1 619<span class="bar-pct">86%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">4 ★</span>
+          <div class="bar-track"><div class="bar-stack" style="width:3.0%"><div class="bar-seg" style="width:92.86%; background:#cb11ab" title="Wildberries: 52"></div><div class="bar-seg" style="width:7.14%; background:#005bff" title="Ozon: 4"></div></div></div>
+          <span class="bar-num">56<span class="bar-pct">3%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">3 ★</span>
+          <div class="bar-track"><div class="bar-stack" style="width:2.3%"><div class="bar-seg" style="width:95.35%; background:#cb11ab" title="Wildberries: 41"></div><div class="bar-seg" style="width:4.65%; background:#005bff" title="Ozon: 2"></div></div></div>
+          <span class="bar-num">43<span class="bar-pct">2%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2 ★</span>
+          <div class="bar-track"><div class="bar-stack" style="width:1.0%"><div class="bar-seg" style="width:100.00%; background:#cb11ab" title="Wildberries: 18"></div></div></div>
+          <span class="bar-num">18<span class="bar-pct">1%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">1 ★</span>
+          <div class="bar-track"><div class="bar-stack" style="width:7.5%"><div class="bar-seg" style="width:57.45%; background:#cb11ab" title="Wildberries: 81"></div><div class="bar-seg" style="width:41.84%; background:#005bff" title="Ozon: 59"></div><div class="bar-seg" style="width:0.71%; background:#00ad48" title="Перекрёсток: 1"></div></div></div>
+          <span class="bar-num">141<span class="bar-pct">8%</span></span>
+        </div>
+      </div>
+      <div class="rating-grand-side">
+        <div class="big">4.60<sup>/5</sup></div>
+        <div class="big-stars">★★★★★</div>
+        <div class="big-meta">1 877 отзывов · 89% позитивных</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>SKU × площадка</h2>
+      <span class="hint">сколько отзывов собрано по каждому объёму</span>
+    </div>
+    
+    <table class="vol-table">
+      <thead><tr><th>Объём</th><th><span class="th-dot" style="background:#cb11ab"></span>WB</th><th><span class="th-dot" style="background:#005bff"></span>Ozon</th><th><span class="th-dot" style="background:#fcdb15"></span>ЯМ</th><th><span class="th-dot" style="background:#00ad48"></span>Перекр.</th><th>всего</th></tr></thead>
+      <tbody><tr><td class="vol-label">205 мл</td><td class="vol-cell vol-zero" style="--accent:#cb11ab">·</td><td class="vol-cell vol-zero" style="--accent:#005bff">·</td><td class="vol-cell" style="--accent:#fcdb15"><a href="https://market.yandex.ru/card/soyevyy-sous-klassicheskiy-3-sht-kh-0205-ml/4312604511?ym_product_id=1092104001&amp;ym_sku_id=4312604511" target="_blank" rel="noopener" class="vol-link">11</a></td><td class="vol-cell vol-zero" style="--accent:#00ad48">·</td><td class="vol-total">11</td></tr><tr><td class="vol-label">250 мл</td><td class="vol-cell" style="--accent:#cb11ab"><a href="https://www.wildberries.ru/catalog/332935511/detail.aspx" target="_blank" rel="noopener" class="vol-link">1</a></td><td class="vol-cell" style="--accent:#005bff"><a href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener" class="vol-link">59</a></td><td class="vol-cell" style="--accent:#fcdb15"><a href="https://market.yandex.ru/card/sous-soyevyy-klassicheskiy-sen-soy-rossiya-1-l-kh-2sht/103299783994?do-waremd5=2V5zxI4vvS9djNR7rt1JdA&amp;cpc=pnFS03aIKImMKuSAw_1Yn2ntBG494F4tn69hz5_-VpdXQ5_psRzkNM9Mx3-khEgRjFgwOnzcR8lEuTVfyPqq0GCcR8y0-h5eTWEvwqOA0I91WXZEBq2tRnhPC-Q7FGXvMiq3MLjIxzHhSaoBAxgp5X1hlFUzgefVN2vEH-KR-oTo2L24Fah0zzIKQkzX8MEY7IKNc6m04P5k7UGME-npjx1dzQUwpBuJILQVS7S3y10wFuIDWXzWXcqCtiK52CFb1fkIoeKhGe0OXbdITzPowtZZbuDXU4f6NFZHBVStG8ga8_nR3KvHwgsC4weFNQ224Vio-dLG5Kbd0cnAtGEbCOCi8s-fhtonWzc5rRIf8VBi0CblZWOo2LBqKbNIuRraGVhfObE_U27V4IApJ3oY2iCUmF8Oh7KpOlZjfiaDGzgV_d_Cqw-1PSSn-RJsBdkVUfzZLdRC7M26eAC8uFFdWw%2C%2C&amp;cc=CiA2MzNhMzFlY2IxMDBhMzA2NTBlMTljZGFhMzM1M2UxNxAHgH3m7QY%2C&amp;resale_goods=resale_new&amp;hid=62545766&amp;nid=62547232&amp;show-uid=17756622985071478123606014&amp;showUid=17756622985071478123606014&amp;from-show-uid=17756622985071478123606014&amp;cpa=1&amp;from=search&amp;ym_product_id=146650674&amp;ym_sku_id=103299335835" target="_blank" rel="noopener" class="vol-link">8</a></td><td class="vol-cell vol-zero" style="--accent:#00ad48">·</td><td class="vol-total">68</td></tr><tr><td class="vol-label">280 мл</td><td class="vol-cell" style="--accent:#cb11ab"><a href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener" class="vol-link">1 551</a></td><td class="vol-cell vol-zero" style="--accent:#005bff">·</td><td class="vol-cell" style="--accent:#fcdb15"><a href="https://market.yandex.ru/card/soyevyy-sous-prb-organicheskiy-2-sht-po-150-ml-kitay/103759065132?ym_product_id=1780749997&amp;ym_sku_id=102670884307" target="_blank" rel="noopener" class="vol-link">35</a></td><td class="vol-cell vol-zero" style="--accent:#00ad48">·</td><td class="vol-total">1 586</td></tr><tr><td class="vol-label">1 л</td><td class="vol-cell" style="--accent:#cb11ab"><a href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener" class="vol-link">135</a></td><td class="vol-cell" style="--accent:#005bff"><a href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener" class="vol-link">58</a></td><td class="vol-cell" style="--accent:#fcdb15"><a href="https://market.yandex.ru/card/soyevyy-sous-wadakan-1-l-kitay/103758850463?ym_product_id=987117597&amp;ym_sku_id=103758850463" target="_blank" rel="noopener" class="vol-link">1</a></td><td class="vol-cell" style="--accent:#00ad48"><a href="https://web.archive.org/web/2025/https://www.vprok.ru/product/sen-soy-sen-soy-sous-klassicheskiy-soevyy-1l--308676" target="_blank" rel="noopener" class="vol-link">18</a></td><td class="vol-total">212</td></tr></tbody>
+    </table>
+    
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Помесячная динамика</h2>
+      <span class="hint">36 мес. · поток отзывов и средняя оценка</span>
+    </div>
+    <div class="spark">
+      
+        <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid meet" class="spark-svg">
+          <line x1="38" y1="18.00" x2="762" y2="18.00" stroke="#f3f4f6" stroke-width="1"/><text x="32.00" y="21.00" text-anchor="end" font-size="9" fill="#a3a3a3">216</text><line x1="38" y1="104.00" x2="762" y2="104.00" stroke="#f3f4f6" stroke-width="1"/><text x="32.00" y="107.00" text-anchor="end" font-size="9" fill="#a3a3a3">108</text><line x1="38" y1="190.00" x2="762" y2="190.00" stroke="#f3f4f6" stroke-width="1"/><text x="32.00" y="193.00" text-anchor="end" font-size="9" fill="#a3a3a3">0</text>
+          <rect x="41.02" y="189.20" width="14.08" height="0.80" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-05: 1 отзыв.</title></rect><rect x="61.13" y="188.41" width="14.08" height="1.59" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-06: 2 отзыв.</title></rect><rect x="81.24" y="186.81" width="14.08" height="3.19" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-07: 4 отзыв.</title></rect><rect x="101.35" y="188.41" width="14.08" height="1.59" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-08: 2 отзыв.</title></rect><rect x="121.46" y="188.41" width="14.08" height="1.59" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-09: 2 отзыв.</title></rect><rect x="141.57" y="187.61" width="14.08" height="2.39" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-10: 3 отзыв.</title></rect><rect x="161.68" y="186.81" width="14.08" height="3.19" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-11: 4 отзыв.</title></rect><rect x="181.79" y="186.81" width="14.08" height="3.19" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2023-12: 4 отзыв.</title></rect><rect x="201.91" y="189.20" width="14.08" height="0.80" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-01: 1 отзыв.</title></rect><rect x="222.02" y="186.81" width="14.08" height="3.19" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-02: 4 отзыв.</title></rect><rect x="242.13" y="186.02" width="14.08" height="3.98" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-03: 5 отзыв.</title></rect><rect x="262.24" y="185.22" width="14.08" height="4.78" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-04: 6 отзыв.</title></rect><rect x="282.35" y="187.61" width="14.08" height="2.39" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-05: 3 отзыв.</title></rect><rect x="302.46" y="186.81" width="14.08" height="3.19" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-06: 4 отзыв.</title></rect><rect x="322.57" y="187.61" width="14.08" height="2.39" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-07: 3 отзыв.</title></rect><rect x="342.68" y="178.06" width="14.08" height="11.94" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-08: 15 отзыв.</title></rect><rect x="362.79" y="180.44" width="14.08" height="9.56" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-09: 12 отзыв.</title></rect><rect x="382.91" y="181.24" width="14.08" height="8.76" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-10: 11 отзыв.</title></rect><rect x="403.02" y="171.69" width="14.08" height="18.31" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-11: 23 отзыв.</title></rect><rect x="423.13" y="152.57" width="14.08" height="37.43" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2024-12: 47 отзыв.</title></rect><rect x="443.24" y="167.70" width="14.08" height="22.30" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-01: 28 отзыв.</title></rect><rect x="463.35" y="143.02" width="14.08" height="46.98" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-02: 59 отзыв.</title></rect><rect x="483.46" y="148.59" width="14.08" height="41.41" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-03: 52 отзыв.</title></rect><rect x="503.57" y="175.67" width="14.08" height="14.33" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-04: 18 отзыв.</title></rect><rect x="523.68" y="153.37" width="14.08" height="36.63" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-05: 46 отзыв.</title></rect><rect x="543.79" y="163.72" width="14.08" height="26.28" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-06: 33 отзыв.</title></rect><rect x="563.91" y="146.20" width="14.08" height="43.80" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-07: 55 отзыв.</title></rect><rect x="584.02" y="123.11" width="14.08" height="66.89" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-08: 84 отзыв.</title></rect><rect x="604.13" y="104.00" width="14.08" height="86.00" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-09: 108 отзыв.</title></rect><rect x="624.24" y="78.52" width="14.08" height="111.48" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-10: 140 отзыв.</title></rect><rect x="644.35" y="37.11" width="14.08" height="152.89" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-11: 192 отзыв.</title></rect><rect x="664.46" y="49.06" width="14.08" height="140.94" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2025-12: 177 отзыв.</title></rect><rect x="684.57" y="60.20" width="14.08" height="129.80" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2026-01: 163 отзыв.</title></rect><rect x="704.68" y="38.70" width="14.08" height="151.30" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2026-02: 190 отзыв.</title></rect><rect x="724.79" y="18.00" width="14.08" height="172.00" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2026-03: 216 отзыв.</title></rect><rect x="744.91" y="112.76" width="14.08" height="77.24" rx="2" ry="2" fill="#c8102e" opacity="0.85"><title>2026-04: 97 отзыв.</title></rect>
+          <polyline fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="48.06,18.00 68.17,18.00 88.28,61.00 108.39,18.00 128.50,18.00 148.61,18.00 168.72,61.00 188.83,18.00 208.94,18.00 229.06,39.50 249.17,18.00 269.28,18.00 289.39,18.00 309.50,18.00 329.61,18.00 349.72,43.80 369.83,36.06 389.94,29.61 410.06,27.46 430.17,42.51 450.28,48.53 470.39,71.75 490.50,34.34 510.61,58.42 530.72,55.41 550.83,80.35 570.94,61.86 591.06,71.75 611.17,34.34 631.28,30.47 651.39,29.18 671.50,25.74 691.61,28.32 711.72,27.89 731.83,27.46 751.94,21.87"/><circle cx="48.06" cy="18.00" r="2.4" fill="#0f172a"><title>2023-05: ср. 5.0★</title></circle><circle cx="68.17" cy="18.00" r="2.4" fill="#0f172a"><title>2023-06: ср. 5.0★</title></circle><circle cx="88.28" cy="61.00" r="2.4" fill="#0f172a"><title>2023-07: ср. 4.0★</title></circle><circle cx="108.39" cy="18.00" r="2.4" fill="#0f172a"><title>2023-08: ср. 5.0★</title></circle><circle cx="128.50" cy="18.00" r="2.4" fill="#0f172a"><title>2023-09: ср. 5.0★</title></circle><circle cx="148.61" cy="18.00" r="2.4" fill="#0f172a"><title>2023-10: ср. 5.0★</title></circle><circle cx="168.72" cy="61.00" r="2.4" fill="#0f172a"><title>2023-11: ср. 4.0★</title></circle><circle cx="188.83" cy="18.00" r="2.4" fill="#0f172a"><title>2023-12: ср. 5.0★</title></circle><circle cx="208.94" cy="18.00" r="2.4" fill="#0f172a"><title>2024-01: ср. 5.0★</title></circle><circle cx="229.06" cy="39.50" r="2.4" fill="#0f172a"><title>2024-02: ср. 4.5★</title></circle><circle cx="249.17" cy="18.00" r="2.4" fill="#0f172a"><title>2024-03: ср. 5.0★</title></circle><circle cx="269.28" cy="18.00" r="2.4" fill="#0f172a"><title>2024-04: ср. 5.0★</title></circle><circle cx="289.39" cy="18.00" r="2.4" fill="#0f172a"><title>2024-05: ср. 5.0★</title></circle><circle cx="309.50" cy="18.00" r="2.4" fill="#0f172a"><title>2024-06: ср. 5.0★</title></circle><circle cx="329.61" cy="18.00" r="2.4" fill="#0f172a"><title>2024-07: ср. 5.0★</title></circle><circle cx="349.72" cy="43.80" r="2.4" fill="#0f172a"><title>2024-08: ср. 4.4★</title></circle><circle cx="369.83" cy="36.06" r="2.4" fill="#0f172a"><title>2024-09: ср. 4.58★</title></circle><circle cx="389.94" cy="29.61" r="2.4" fill="#0f172a"><title>2024-10: ср. 4.73★</title></circle><circle cx="410.06" cy="27.46" r="2.4" fill="#0f172a"><title>2024-11: ср. 4.78★</title></circle><circle cx="430.17" cy="42.51" r="2.4" fill="#0f172a"><title>2024-12: ср. 4.43★</title></circle><circle cx="450.28" cy="48.53" r="2.4" fill="#0f172a"><title>2025-01: ср. 4.29★</title></circle><circle cx="470.39" cy="71.75" r="2.4" fill="#0f172a"><title>2025-02: ср. 3.75★</title></circle><circle cx="490.50" cy="34.34" r="2.4" fill="#0f172a"><title>2025-03: ср. 4.62★</title></circle><circle cx="510.61" cy="58.42" r="2.4" fill="#0f172a"><title>2025-04: ср. 4.06★</title></circle><circle cx="530.72" cy="55.41" r="2.4" fill="#0f172a"><title>2025-05: ср. 4.13★</title></circle><circle cx="550.83" cy="80.35" r="2.4" fill="#0f172a"><title>2025-06: ср. 3.55★</title></circle><circle cx="570.94" cy="61.86" r="2.4" fill="#0f172a"><title>2025-07: ср. 3.98★</title></circle><circle cx="591.06" cy="71.75" r="2.4" fill="#0f172a"><title>2025-08: ср. 3.75★</title></circle><circle cx="611.17" cy="34.34" r="2.4" fill="#0f172a"><title>2025-09: ср. 4.62★</title></circle><circle cx="631.28" cy="30.47" r="2.4" fill="#0f172a"><title>2025-10: ср. 4.71★</title></circle><circle cx="651.39" cy="29.18" r="2.4" fill="#0f172a"><title>2025-11: ср. 4.74★</title></circle><circle cx="671.50" cy="25.74" r="2.4" fill="#0f172a"><title>2025-12: ср. 4.82★</title></circle><circle cx="691.61" cy="28.32" r="2.4" fill="#0f172a"><title>2026-01: ср. 4.76★</title></circle><circle cx="711.72" cy="27.89" r="2.4" fill="#0f172a"><title>2026-02: ср. 4.77★</title></circle><circle cx="731.83" cy="27.46" r="2.4" fill="#0f172a"><title>2026-03: ср. 4.78★</title></circle><circle cx="751.94" cy="21.87" r="2.4" fill="#0f172a"><title>2026-04: ср. 4.91★</title></circle>
+          <text x="48.06" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2023-05</text><text x="128.50" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2023-09</text><text x="208.94" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2024-01</text><text x="289.39" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2024-05</text><text x="369.83" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2024-09</text><text x="450.28" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2025-01</text><text x="530.72" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2025-05</text><text x="611.17" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2025-09</text><text x="691.61" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2026-01</text><text x="751.94" y="210.00" text-anchor="middle" font-size="10" fill="#a3a3a3">2026-04</text>
+          <text x="768.00" y="21.00" text-anchor="start" font-size="9" fill="#a3a3a3">5★</text><text x="768.00" y="64.00" text-anchor="start" font-size="9" fill="#a3a3a3">4★</text><text x="768.00" y="107.00" text-anchor="start" font-size="9" fill="#a3a3a3">3★</text><text x="768.00" y="150.00" text-anchor="start" font-size="9" fill="#a3a3a3">2★</text><text x="768.00" y="193.00" text-anchor="start" font-size="9" fill="#a3a3a3">1★</text>
+        </svg>
+        
+      <div class="spark-legend"><span class="leg leg-bar"></span>отзывов в месяц<span class="leg leg-line"></span>средняя оценка (правая ось)</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Категории — что хвалят и за что ругают</h2>
+      <span class="hint">распределение упоминаний по темам</span>
+    </div>
+    <div class="aspects-wrap"><div class="aspects-header"><span class="aspects-hint">Тренд = средний балл по аспекту до и после медианной даты <b>15.11.2025</b></span></div><div class="aspect-grid">
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Качество</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:93.0%" title="Позитив: 412"></div>
+            <div class="aspect-seg neu" style="width:0.2%" title="Нейтрал: 1"></div>
+            <div class="aspect-seg neg" style="width:6.8%" title="Негатив: 30"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+412</span>
+            <span class="aspect-num neu">1</span>
+            <span class="aspect-num neg">−30</span>
+            <span class="aspect-total">443 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.78 ★</span><span class="split-n">n=281</span></div><div class="split-arrow delta-up">+0.09</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.87 ★</span><span class="split-n">n=156</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус очень вкусный, к мясу, к рыбе, к пельмешкам, к ролам не подойдет, он очень густой. Хорошо маринует, очень ароматный.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Товар пришел быстро, отлично упакован. Покупала китайский - насыщенный, сейчас взяла российский не плохой. Благодарю.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Хороший соус и главное дешевле чем в магазине. Да еще и не найти в таком формате. Стали продавать маленькие бутылки.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус отличный по этой цене,есть но упаковано не было ни как !но на качество и быструю доставку не повлияло»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/233086786/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Заказ пришел на ПВ повреждённый, соус вытек. Поскольку была предоплата то отказаться от получения нельзя. Домой нести эту грязь смысла нет. Написала поставщику вопрос &quot;как разрешить ситуацию&quot;. Больше недели ждала ответ, так и не ответили. С»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2023</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/136575062/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Соус, может быть, и неплохой. Но в описании в составе не указан консервант собрат калия, я поэтому и выбрала именно этот соус. Однако на этикетке на бутылке в составе консервант указан. Продавец в описании предоставляет недостоверную информ»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Не знаю откуда столько хвалебных отзывов, но такое чувство, что соус состоит из одной соли…. Кто ещё столкнулся с таким же? Может это какая-то бракованная партия была?»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/326403674/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Пришел прокисший, сверху шапка из пены, когда открыла, пошел ужасный запах кислятины. Выкинула, деньги на ветер, покупайте в магазине, там даже дешевле - 160 руб»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «товар пришел не упакованный!!! но крышка закрыта и срок хороший.Я ещё раз говорю товар любой надо упаковывать!!!»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/289926064/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Упаковано плохо. Одна бутылка разбита. Не посмотрела на выдаче. Дома распаковал а там разбитая бутылка.»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Вкус</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:89.2%" title="Позитив: 330"></div>
+            <div class="aspect-seg neu" style="width:0.8%" title="Нейтрал: 3"></div>
+            <div class="aspect-seg neg" style="width:10.0%" title="Негатив: 37"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+330</span>
+            <span class="aspect-num neu">3</span>
+            <span class="aspect-num neg">−37</span>
+            <span class="aspect-total">370 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.53 ★</span><span class="split-n">n=218</span></div><div class="split-arrow delta-up">+0.13</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.66 ★</span><span class="split-n">n=151</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Очень вкусный соус, очень. Выписала второй раз и опять закинула в корзину, будет заканчиваться опять выпишу. Упакован на все 200%, я его еле распакавала. Однозначно рекомендую, вкусный, мягкий, соли в меру. Спасибо производителю.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Срок годности в порядке (см. фото) вкус понравился, добавляю смело в сыпучие каши, салаты, фунчозу, к мясу очень здорово добавлять. Главное, что калорий мало и белка в составе нормально так: на 100 гр. 30 ккал, белка 3,5 гр. 👍»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Любимый соевый соус. Покупали в магазине, но на Озоне оказалось дешевле! Приходит быстро и соус очень вкусный! Рекомендую!»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус очень вкусный, к мясу, к рыбе, к пельмешкам, к ролам не подойдет, он очень густой. Хорошо маринует, очень ароматный.»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Впервые купила этой марки. До этого пробовала кикоман и вкусвил, были норм. Не видела, чтобы соевый соус пенился… По запаху не приятный и нисколько не напоминает соев.соус, желания попробовать не вызывает. Походу забродил, хотя дата изг.све»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Не зашел, слишком вонючий выкинула.) в магазине всегда беру сен сой он приятный на вкус, а этот как будто перебродил или недобродил. Даже для маринования мяса не подошел, противный запах. Срок годности нормальный.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Голая соль бррр , даже рядом не стоял соевый соус, одна соль, вкус не распробовать даже... Этикетка приклеена криво, мне попалась какая то подстава.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Вкус просто большой минус. Жо этого покупал другой соус цена в несколько раз ниже - был вкуснее. Этот не советую. Пришлось от него избавится.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Вкус отвратительный, начиталась положительных отзывов и решила купить,попробовала и разочаровалась,выкину не сожалея, жалко потраченных денег»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#00ad48;color:#ffffff">Перекр.</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://web.archive.org/web/2025/https://www.vprok.ru/product/sen-soy-sen-soy-sous-klassicheskiy-soevyy-1l--308676" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Странный технический запах и привкус, не стали использовать, выкинули. Раньше всегда нормальный был, даже в пластике, больше не будем брать»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-mixed">
+          <header>
+            <h3>Упаковка</h3>
+            <span class="aspect-mood">Скорее +</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:70.6%" title="Позитив: 89"></div>
+            <div class="aspect-seg neu" style="width:0.8%" title="Нейтрал: 1"></div>
+            <div class="aspect-seg neg" style="width:28.6%" title="Негатив: 36"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+89</span>
+            <span class="aspect-num neu">1</span>
+            <span class="aspect-num neg">−36</span>
+            <span class="aspect-total">126 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">3.97 ★</span><span class="split-n">n=94</span></div><div class="split-arrow delta-up">+0.32</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.29 ★</span><span class="split-n">n=31</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус соевый 👍 всем понравился. Будем брать его. Уже Выписали вторую, даже еще не закончилась первая. Рекомендую. Упаковка супер. Все целое. Еле добрались до товара 😀 Спасибо продавцу. Думает о своём товаре и конечно же о своих покупателя. Ч»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Всегда беру его.Только в этот раз вся упаковка изъята, щаклеена ,но содержимое все целое.Продовцу надо как то посерьёзнее отнестись к товару.Сейчас существует много способов упаковки что бы не бился товар.Модет кто то бы и отказался но мне »</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Спасибо за быструю доставку и качественную упаковку, ничего не разлито все цело. Срок годности соуса все в норме. Беру не первый раз. Соус приятный на вкус соленый. Очень хорошо мариновать мясные продукты для запекания. Рыба тоже не плохо п»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">02.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Заказ пришел быстро, каждая бутылочка тщательно упакована в пупырку+вокруг жёсткий каркас+завернуть в картон+в а/э пакете. Всё в целости сохранности. Спасибо!!!»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2023</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/136575062/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Соус, может быть, и неплохой. Но в описании в составе не указан консервант собрат калия, я поэтому и выбрала именно этот соус. Однако на этикетке на бутылке в составе консервант указан. Продавец в описании предоставляет недостоверную информ»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Сегодня привезли соевый соус с вот такой пенкой. Сначала думала, что в машине доставки взболталось. Но прошло уже почти пять часов и пенка не осела, да и бутылка вздулась. Первый раз такое с соевым соусом! Пользоваться точно не буду…»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">08.2024</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/233086786/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Товар пришёл с одной разбитой бутылкой, на коробке ни каких опознавательных знаков о том ,что там стекло нет. Кто собирал и упаковывал на складе товар, отнёсся очень халатно. Крайне не довольна покупкой.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/233086786/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Мне отклонили возврат товара, который пострадал при транспортировке. То есть я должна забрать разбитые бутылки и поставить пять звёзд. Извините, но я расстроилась, как же права потребителя?»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «сразу не посмотрела,а дома увидела бутылка была вскрыта отсутствовал защитный клапан,на горлышке бутылки теперь как то боязно это употреблять,всем совет смотрите сразу после получения.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">05.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Заказ был доставлен курьером. Обнаружила при вскрытии разбитую бутылку. В возврате товара отказали, тк забирала не сама с пвз и под камерами не было зафиксировано. Обидно»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Рекомендация</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:89.5%" title="Позитив: 111"></div>
+            <div class="aspect-seg neu" style="width:0.0%" title="Нейтрал: 0"></div>
+            <div class="aspect-seg neg" style="width:10.5%" title="Негатив: 13"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+111</span>
+            <span class="aspect-num neu">0</span>
+            <span class="aspect-num neg">−13</span>
+            <span class="aspect-total">124 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.54 ★</span><span class="split-n">n=79</span></div><div class="split-arrow delta-up">+0.17</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.71 ★</span><span class="split-n">n=45</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличного вкуса соус! Он не жгучий и оставляет приятное послевкусие! Очень любят его в моей семье и он хорошо идет к мясным и рыбным блюдам! Срок годности и его реализации отличный! Упакован соус отлично получила в достойном виде! Спасибо у»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус соевый 👍 всем понравился. Будем брать его. Уже Выписали вторую, даже еще не закончилась первая. Рекомендую. Упаковка супер. Все целое. Еле добрались до товара 😀 Спасибо продавцу. Думает о своём товаре и конечно же о своих покупателя. Ч»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Очень вкусный соус, очень. Выписала второй раз и опять закинула в корзину, будет заканчиваться опять выпишу. Упакован на все 200%, я его еле распакавала. Однозначно рекомендую, вкусный, мягкий, соли в меру. Спасибо производителю.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Любимый соевый соус. Покупали в магазине, но на Озоне оказалось дешевле! Приходит быстро и соус очень вкусный! Рекомендую!»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/233086786/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Заказ пришел на ПВ повреждённый, соус вытек. Поскольку была предоплата то отказаться от получения нельзя. Домой нести эту грязь смысла нет. Написала поставщику вопрос &quot;как разрешить ситуацию&quot;. Больше недели ждала ответ, так и не ответили. С»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Вкус просто большой минус. Жо этого покупал другой соус цена в несколько раз ниже - был вкуснее. Этот не советую. Пришлось от него избавится.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">08.2024</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/233086786/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Товар пришел с одной разбитой бутылкой. Написала на возврат товара продавцу. Ответа не получила до сих пор. Не советую»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">05.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «что можно сказать про соль, сахар? этот продукт все и так знают без всяких рекомендаций- рекомендую!»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">02.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Обманули. Прислали другой соус: содержание белка 2,5 % вместо 3,5 %. Наклейка тоже другая.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">02.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/85324683/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Товар отвратительного качества, продавца не рекомендуем. Товар не пренадлежит к возврату.»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-mixed">
+          <header>
+            <h3>Доставка</h3>
+            <span class="aspect-mood">Скорее +</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:72.2%" title="Позитив: 78"></div>
+            <div class="aspect-seg neu" style="width:2.8%" title="Нейтрал: 3"></div>
+            <div class="aspect-seg neg" style="width:25.0%" title="Негатив: 27"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+78</span>
+            <span class="aspect-num neu">3</span>
+            <span class="aspect-num neg">−27</span>
+            <span class="aspect-total">108 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.13 ★</span><span class="split-n">n=78</span></div><div class="split-arrow delta-up">+0.11</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.24 ★</span><span class="split-n">n=29</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Безумно вкусный соевый. Я как не фанат острого заявляю, что он прям в меру острит и просто придает пикантности блюду. Очень классный, рекомендую 👍 Пришло также в порядке, не поврежденное, не пролитое.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Буру уже не первый раз. Соус очень нравится, насыщенный вкус , готовлю с ним Вторые блюда и корейские салаты . Очень советую. Приходит хорошо упакованный, доставка быстрая , даже к нам на Камчатку.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Пришли с опозданием, но не критично, упаковано хорошо, срок годности хороший, но цена завышена, в магните дешевле. Будем позже дегустировать. Спасибо продавцу за качество.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Спасибо за классную доставку! Всё пришло целое- упаковка огонь!!!! Дата производства:04.2025- норм) По вкусу- сладенький соевый, очень он мне нравится.»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2023</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/136575062/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Соус, может быть, и неплохой. Но в описании в составе не указан консервант собрат калия, я поэтому и выбрала именно этот соус. Однако на этикетке на бутылке в составе консервант указан. Продавец в описании предоставляет недостоверную информ»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Сегодня привезли соевый соус с вот такой пенкой. Сначала думала, что в машине доставки взболталось. Но прошло уже почти пять часов и пенка не осела, да и бутылка вздулась. Первый раз такое с соевым соусом! Пользоваться точно не буду…»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Сперва доставка переносится на непонятную дату. Причину не указали. Потом пишут товар отменен со стороны продавца( хотя по действующей ссылке товар есть в наличии и можно заказать. Но новая цена уже на подорожали на 63%…..»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">05.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Заказ был доставлен курьером. Обнаружила при вскрытии разбитую бутылку. В возврате товара отказали, тк забирала не сама с пвз и под камерами не было зафиксировано. Обидно»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">12.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Упаковали отвратительно! Пришло без упаковки! Вся этикетка заклеена перевозной маркировкой! Хотел в подарок к японскому набору! Теперь стремно дарить!!!!»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">02.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Приехал потекший флакон, открыла на ПВЗ, правда после оплаты. Продавец заявку отклонил. ВБ также отказали. Будьте внимательны, проверяйте сразу на ПВЗ!!!»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Применение</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:80.6%" title="Позитив: 79"></div>
+            <div class="aspect-seg neu" style="width:3.1%" title="Нейтрал: 3"></div>
+            <div class="aspect-seg neg" style="width:16.3%" title="Негатив: 16"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+79</span>
+            <span class="aspect-num neu">3</span>
+            <span class="aspect-num neg">−16</span>
+            <span class="aspect-total">98 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.26 ★</span><span class="split-n">n=62</span></div><div class="split-arrow delta-up">+0.30</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.56 ★</span><span class="split-n">n=36</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличного вкуса соус! Он не жгучий и оставляет приятное послевкусие! Очень любят его в моей семье и он хорошо идет к мясным и рыбным блюдам! Срок годности и его реализации отличный! Упакован соус отлично получила в достойном виде! Спасибо у»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">12.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличный соус.Теперь уже,давно им пользуюсь.Перепробовано было много разного соуса,этот понравился больше всех.Использую для маринования мяса для гриля и шашлыка,и в этих случаях всё-таки чуть-чуть добавляю воды,но это дело вкуса,уж кому ка»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Срок годности в порядке (см. фото) вкус понравился, добавляю смело в сыпучие каши, салаты, фунчозу, к мясу очень здорово добавлять. Главное, что калорий мало и белка в составе нормально так: на 100 гр. 30 ккал, белка 3,5 гр. 👍»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Буру уже не первый раз. Соус очень нравится, насыщенный вкус , готовлю с ним Вторые блюда и корейские салаты . Очень советую. Приходит хорошо упакованный, доставка быстрая , даже к нам на Камчатку.»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">02.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Обманули. Прислали другой соус: содержание белка 2,5 % вместо 3,5 %. Наклейка тоже другая.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">04.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «я люблю такой соус добавлять в салаты,но очень сололеный»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">04.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/85324683/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Прислали другой соус стебель бамбука. Свинство полное.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">04.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Прислали товар совершенно другой- дешёвый соус!»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Прислали 2 одинаковых соуса! А барбекю нет(((»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/447227839/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Вместо двух бутылок прислали одну.»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Состав</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:82.8%" title="Позитив: 72"></div>
+            <div class="aspect-seg neu" style="width:1.1%" title="Нейтрал: 1"></div>
+            <div class="aspect-seg neg" style="width:16.1%" title="Негатив: 14"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+72</span>
+            <span class="aspect-num neu">1</span>
+            <span class="aspect-num neg">−14</span>
+            <span class="aspect-total">87 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.24 ★</span><span class="split-n">n=58</span></div><div class="split-arrow delta-up">+0.31</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.55 ★</span><span class="split-n">n=29</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус соевый 👍 всем понравился. Будем брать его. Уже Выписали вторую, даже еще не закончилась первая. Рекомендую. Упаковка супер. Все целое. Еле добрались до товара 😀 Спасибо продавцу. Думает о своём товаре и конечно же о своих покупателя. Ч»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Срок годности в порядке (см. фото) вкус понравился, добавляю смело в сыпучие каши, салаты, фунчозу, к мясу очень здорово добавлять. Главное, что калорий мало и белка в составе нормально так: на 100 гр. 30 ккал, белка 3,5 гр. 👍»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Безумно вкусный соевый. Я как не фанат острого заявляю, что он прям в меру острит и просто придает пикантности блюду. Очень классный, рекомендую 👍 Пришло также в порядке, не поврежденное, не пролитое.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">02.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Очень любим этот соус. Вкусный, густой, острый, но не через чур. Муж просто обожает именно этот. Я хоть и равнодушна к соевым соусам, но признаю, что этот реально вкусный!!!!!»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Впервые купила этой марки. До этого пробовала кикоман и вкусвил, были норм. Не видела, чтобы соевый соус пенился… По запаху не приятный и нисколько не напоминает соев.соус, желания попробовать не вызывает. Походу забродил, хотя дата изг.све»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2023</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/136575062/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Соус, может быть, и неплохой. Но в описании в составе не указан консервант собрат калия, я поэтому и выбрала именно этот соус. Однако на этикетке на бутылке в составе консервант указан. Продавец в описании предоставляет недостоверную информ»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Сегодня привезли соевый соус с вот такой пенкой. Сначала думала, что в машине доставки взболталось. Но прошло уже почти пять часов и пенка не осела, да и бутылка вздулась. Первый раз такое с соевым соусом! Пользоваться точно не буду…»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Голая соль бррр , даже рядом не стоял соевый соус, одна соль, вкус не распробовать даже... Этикетка приклеена криво, мне попалась какая то подстава.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «В составе усилитель вкуса, который не заявлен в описании товара, хакрактерстиках. Безобразие»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">02.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/85324683/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Пришел совсем не тот соевый соус который заказывали, на вкус просто вода с солью.»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Цена</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:78.1%" title="Позитив: 57"></div>
+            <div class="aspect-seg neu" style="width:0.0%" title="Нейтрал: 0"></div>
+            <div class="aspect-seg neg" style="width:21.9%" title="Негатив: 16"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+57</span>
+            <span class="aspect-num neu">0</span>
+            <span class="aspect-num neg">−16</span>
+            <span class="aspect-total">73 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.45 ★</span><span class="split-n">n=49</span></div><div class="split-arrow delta-down">-0.33</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.12 ★</span><span class="split-n">n=24</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Пришли с опозданием, но не критично, упаковано хорошо, срок годности хороший, но цена завышена, в магните дешевле. Будем позже дегустировать. Спасибо продавцу за качество.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#fcdb15;color:#1a1a1a">ЯМ</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">07.2025</span><a class="aspect-q-link" href="https://market.yandex.ru/card/soyevyy-sous-iz-zheltykh-bobov-amoy-1l/103758971097?ym_product_id=1423988087&amp;ym_sku_id=101669830730" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соевый соус их жёлтых бобов, Китай, объём 1 л. хорошего качества и вкуса. Подходит как для мяса, так и овощей. И цена приятная. хватит на долго.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#fcdb15;color:#1a1a1a">ЯМ</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://market.yandex.ru/card/soyevyy-sous-iz-zheltykh-bobov-amoy-1l/103758971097?ym_product_id=1423988087&amp;ym_sku_id=101669830730" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «С недавних пор сделал Амой своим единственным соевым соусом на столе, так как альтернатив по соотношению натуральность/состав/цена нет.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/25533138/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «По цене получилось очень выгодно 2 бутылки, ну а жвачка лав из просто удивила, тыщу лет не жевала 😄 теперь будем брать только у вас 🤭»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Сперва доставка переносится на непонятную дату. Причину не указали. Потом пишут товар отменен со стороны продавца( хотя по действующей ссылке товар есть в наличии и можно заказать. Но новая цена уже на подорожали на 63%…..»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Не знаю откуда столько хвалебных отзывов, но такое чувство, что соус состоит из одной соли…. Кто ещё столкнулся с таким же? Может это какая-то бракованная партия была?»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/326403674/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Пришел прокисший, сверху шапка из пены, когда открыла, пошел ужасный запах кислятины. Выкинула, деньги на ветер, покупайте в магазине, там даже дешевле - 160 руб»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Вкус просто большой минус. Жо этого покупал другой соус цена в несколько раз ниже - был вкуснее. Этот не советую. Пришлось от него избавится.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">11.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Возврат, нашла в магазине очень дешево 55 р.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Не вкусно но дешево»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-good">
+          <header>
+            <h3>Объём</h3>
+            <span class="aspect-mood">Хвалят</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:79.6%" title="Позитив: 39"></div>
+            <div class="aspect-seg neu" style="width:2.0%" title="Нейтрал: 1"></div>
+            <div class="aspect-seg neg" style="width:18.4%" title="Негатив: 9"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+39</span>
+            <span class="aspect-num neu">1</span>
+            <span class="aspect-num neg">−9</span>
+            <span class="aspect-total">49 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.40 ★</span><span class="split-n">n=30</span></div><div class="split-arrow delta-up">+0.23</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.63 ★</span><span class="split-n">n=19</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">12.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличный соус.Теперь уже,давно им пользуюсь.Перепробовано было много разного соуса,этот понравился больше всех.Использую для маринования мяса для гриля и шашлыка,и в этих случаях всё-таки чуть-чуть добавляю воды,но это дело вкуса,уж кому ка»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Всегда беру его.Только в этот раз вся упаковка изъята, щаклеена ,но содержимое все целое.Продовцу надо как то посерьёзнее отнестись к товару.Сейчас существует много способов упаковки что бы не бился товар.Модет кто то бы и отказался но мне »</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#fcdb15;color:#1a1a1a">ЯМ</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">10.2019</span><a class="aspect-q-link" href="https://market.yandex.ru/card/sous-sen-soy-premium-soyevyy-teriyaki-220-ml/103202606234?do-waremd5=e3mgQIohI0mGz4g8eZrdpg&amp;sponsored=1&amp;cpc=y3yNAeSilimHnK6Eoxzw_c4u3hJsAm8zG4V9McGf1MUhkWxBdQKnlDi7J3XWw6k63NqNBh1Bvxa14w8o3WJqfTJq_j2cSlNzB8Xiuc7VTPv5pAn8cF9GwbQPaJXf7B92KzUBr2em8hr8YiWuJ6gczX5tNmonR-6i0kRozsxrlLJrnwqyntkOcsYfMkWpGfXEHI0DvowBAAxdsb80vXqfZvArkJ-bCzHnfEwFbK_nY33_OaWaZMympwRj_wKp3SmO5oemiTc6n4JSA0EhtNylyReuXGrrGlGGvA4iugawcKHaaU5SUy812NEb8bW8NXkJkS58vJJIMnGuYwHStS8htJdDo1F6ZBj4wcxWDNPtErkYtp6P1uah7AkPiW17MvQwvTg3tE4YggvDLHc1OfxxYEmkXLhOZFEqCPmUbzPmtYVhr8NJTjVc_5uBb-SzM7ANyEE95inmP5eM5zh6YdxBq02oEV4AJloBF9fR7AVAswT-KD55B6RT5wKUQcJcK58z&amp;cc=CiA5MWRkMGU1YzkyOWFhODY0ODQyMTBlMDVjN2Q4ZGJiYRDnAYB95u0G&amp;resale_goods=resale_new&amp;hid=62545766&amp;nid=62547232&amp;show-uid=17756634950810000762606023&amp;showUid=17756634950810000762606023&amp;from-show-uid=17756634950810000762606023&amp;cpa=1&amp;from=search&amp;ym_product_id=146648145&amp;ym_sku_id=101798335730" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Давно уже покупаю этот соус, правда его не во всех магазинах можно найти. Так что я довольна, что здесь он есть. Я почти все с ним готовлю, добавляю даже в салаты иногда (немного для вкуса). Муж любит добавлять этот соус в бульон к пельменя»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Срок годности в порядке (см. фото) вкус понравился, добавляю смело в сыпучие каши, салаты, фунчозу, к мясу очень здорово добавлять. Главное, что калорий мало и белка в составе нормально так: на 100 гр. 30 ккал, белка 3,5 гр. 👍»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «может я не понимаю, но там одна, нет не одна, а много соли»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">10.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/524360128/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Указано 2 шт по литру. Выдали 1 шт»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Объём не соответствует картинке»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★☆☆☆</span><span class="aspect-q-date">09.2024</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/233086786/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Пришли все потёкшие.Крышки не докрученные,больше у этого продавца заказывать не буду,мало того ещё задержка на 5 дней»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★☆☆</span><span class="aspect-q-date">12.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Очень много химии, хотя в описании её нет.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★☆</span><span class="aspect-q-date">02.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Немного насыщенности аромата не хватает»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-mixed">
+          <header>
+            <h3>Солёность</h3>
+            <span class="aspect-mood">Скорее +</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:72.1%" title="Позитив: 31"></div>
+            <div class="aspect-seg neu" style="width:4.7%" title="Нейтрал: 2"></div>
+            <div class="aspect-seg neg" style="width:23.3%" title="Негатив: 10"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+31</span>
+            <span class="aspect-num neu">2</span>
+            <span class="aspect-num neg">−10</span>
+            <span class="aspect-total">43 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">4.00 ★</span><span class="split-n">n=30</span></div><div class="split-arrow delta-up">+0.23</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">4.23 ★</span><span class="split-n">n=13</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">12.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличный соус.Теперь уже,давно им пользуюсь.Перепробовано было много разного соуса,этот понравился больше всех.Использую для маринования мяса для гриля и шашлыка,и в этих случаях всё-таки чуть-чуть добавляю воды,но это дело вкуса,уж кому ка»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#fcdb15;color:#1a1a1a">ЯМ</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2024</span><a class="aspect-q-link" href="https://market.yandex.ru/card/soyevyy-sous-iz-zheltykh-bobov-amoy-1l/103758971097?ym_product_id=1423988087&amp;ym_sku_id=101669830730" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Люблю добавлять этот соевый соус и в первые, и во вторые блюда и в салат. Также использую как основу при изготовлении соусов. Но особая любовь- солить в нем рыбу. Такая вкусная получается! Еще удобный формат бутылки- держать за ручку, лично»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">04.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Очень вкусный соус, очень. Выписала второй раз и опять закинула в корзину, будет заканчиваться опять выпишу. Упакован на все 200%, я его еле распакавала. Однозначно рекомендую, вкусный, мягкий, соли в меру. Спасибо производителю.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">08.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Из многих мною опробованных соусов СенСой самый вкусный, если можно так выразиться, не слишком солёный и не слишком сладкий, всё в меру.»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Не знаю откуда столько хвалебных отзывов, но такое чувство, что соус состоит из одной соли…. Кто ещё столкнулся с таким же? Может это какая-то бракованная партия была?»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Хуже соуса я еще не пробовала. Уровень соли зашкаливает, сильный вкус брожения.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">05.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «ужас, одна соль, я из-за соли не почувствовала вкуса.. повелась на отзывы...»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «может я не понимаю, но там одна, нет не одна, а много соли»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/25533138/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Соус очень сильно пересолен. Не пригоден к употреблению.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">09.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «это не соевый соус, а солёная подкрашенная вода»</div></div></div>
+        </article>
+        
+        <article class="aspect-card mood-mixed">
+          <header>
+            <h3>Запах</h3>
+            <span class="aspect-mood">Скорее +</span>
+          </header>
+          <div class="aspect-stack">
+            <div class="aspect-seg pos" style="width:50.0%" title="Позитив: 10"></div>
+            <div class="aspect-seg neu" style="width:0.0%" title="Нейтрал: 0"></div>
+            <div class="aspect-seg neg" style="width:50.0%" title="Негатив: 10"></div>
+          </div>
+          <div class="aspect-numbers">
+            <span class="aspect-num pos">+10</span>
+            <span class="aspect-num neu">0</span>
+            <span class="aspect-num neg">−10</span>
+            <span class="aspect-total">20 упомин.</span>
+          </div>
+          <div class="aspect-split" title="Разделение по медианной дате 15.11.2025"><div class="split-side"><span class="split-label">До 15.11.2025</span><span class="split-avg">3.36 ★</span><span class="split-n">n=11</span></div><div class="split-arrow delta-down">-0.25</div><div class="split-side"><span class="split-label">После</span><span class="split-avg">3.11 ★</span><span class="split-n">n=9</span></div></div>
+          <div class="aspect-quotes"><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#fcdb15;color:#1a1a1a">ЯМ</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2025</span><a class="aspect-q-link" href="https://market.yandex.ru/card/soyevyy-sous-iz-zheltykh-bobov-amoy-1l/103758971097?ym_product_id=1423988087&amp;ym_sku_id=101669830730" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «с соусами из магазина не сравнить, небо и земля, открыв бутылку сразу почувствовал приятный запах не бьющий в нос, нежный аромат, на вкус так же, мягкий и приятный, чайную ложку на тарелку еды добавляю, теперьсоевый мой любимый соус»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">07.2022</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/25533138/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличный соус. Насыщенный вкус и запах. С покупными соусами, которые кладут к суши, ничего общего. В подарок жвачка и карточка с приятными словами.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Соус очень вкусный, к мясу, к рыбе, к пельмешкам, к ролам не подойдет, он очень густой. Хорошо маринует, очень ароматный.»</div></div><div class="aspect-quote aspect-quote-pos"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★★★★★</span><span class="aspect-q-date">02.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">+ «Отличные соусы, густые и ароматные, с разными вкусами для разнообразных блюд!!!»</div></div></div><div class="aspect-quotes"><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">01.2026</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Впервые купила этой марки. До этого пробовала кикоман и вкусвил, были норм. Не видела, чтобы соевый соус пенился… По запаху не приятный и нисколько не напоминает соев.соус, желания попробовать не вызывает. Походу забродил, хотя дата изг.све»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#005bff;color:#ffffff">Ozon</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">07.2025</span><a class="aspect-q-link" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Не зашел, слишком вонючий выкинула.) в магазине всегда беру сен сой он приятный на вкус, а этот как будто перебродил или недобродил. Даже для маринования мяса не подошел, противный запах. Срок годности нормальный.»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/326403674/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Пришел прокисший, сверху шапка из пены, когда открыла, пошел ужасный запах кислятины. Выкинула, деньги на ветер, покупайте в магазине, там даже дешевле - 160 руб»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#00ad48;color:#ffffff">Перекр.</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">06.2025</span><a class="aspect-q-link" href="https://web.archive.org/web/2025/https://www.vprok.ru/product/sen-soy-sen-soy-sous-klassicheskiy-soevyy-1l--308676" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Странный технический запах и привкус, не стали использовать, выкинули. Раньше всегда нормальный был, даже в пластике, больше не будем брать»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «совсем не тот вкус и запах,что был раньше»</div></div><div class="aspect-quote aspect-quote-neg"><div class="aspect-q-meta"><span class="aspect-q-badge" style="background:#cb11ab;color:#ffffff">WB</span><span class="aspect-q-stars">★☆☆☆☆</span><span class="aspect-q-date">03.2026</span><a class="aspect-q-link" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a></div><div class="aspect-q-text">− «Аромата нет. Не советую к покупке»</div></div></div>
+        </article>
+        </div></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Лента отзывов</h2>
+      <span class="hint">показано 60 из 1 877</span>
+    </div>
+    <div class="feed-toolbar"><button class="chip active" data-group="platform" data-platform="all">Все площадки</button><button class="chip" data-group="platform" data-platform="wb">Wildberries</button><button class="chip" data-group="platform" data-platform="ozon">Ozon</button><button class="chip" data-group="platform" data-platform="ym">Яндекс Маркет</button><button class="chip" data-group="platform" data-platform="perekrestok">Перекрёсток</button></div>
+    <div class="feed-toolbar"><button class="chip active" data-group="rating" data-rating="all">Все оценки</button><button class="chip" data-group="rating" data-rating="5">5</button><button class="chip" data-group="rating" data-rating="4">4</button><button class="chip" data-group="rating" data-rating="3">3</button><button class="chip" data-group="rating" data-rating="2">2</button><button class="chip" data-group="rating" data-rating="1">1</button></div>
+    <div class="feed">
+      
+    <article class="review" data-platform="ozon" data-rating="4">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="4 из 5">★★★★<span class="stars-empty">☆</span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">соус как соус ничего особенного.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">быстро.Спасибо</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">хороший товар</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Хороший соус. С роллами самое то. А ещё люблю есть просто рис с таким соусом</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">нравится, заказываю не первый раз</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">хороший соус</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">хороший соус!</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">беру не в первый раз именно этот. Мне нравится. рекомендую</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">классный соус</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Хорошая цена для такого объёма.Заказала 2й раз,потому что вкус замечательный.свежий.рекомендую продавца 👍</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Любимый соевый соус. Покупали в магазине, но на Озоне оказалось дешевле! Приходит быстро и соус очень вкусный! Рекомендую!</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Покупаю соус только этого производителя регулярно, довольна</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">отличный.спасибо</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">08.04.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-pros"><span>Плюсы:</span> Вкусный соус.</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">очень хороший соус</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Нравится, покупаю как заканчивается</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Товар пришел без упаковки, крышка потерялась при транспортировке в пункт выдачи. Вопрос: как хранить товар без крышки?</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="4">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="4 из 5">★★★★<span class="stars-empty">☆</span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">слишком соленый</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Классический соевый соус. Любимый с детства, уже 20 лет. Тот самый!</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">хороший, свежий</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Обожаю эту фирму, пробовала другие фирмы у этой вкуснее.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">спреи отличные, пришли вовремя , цена отличная 👍</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Соус отличный по этой цене,есть но упаковано не было ни как !но на качество и быструю доставку не повлияло</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Упаковка целая. Дополню отзыв после того как попробуем</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">отличный соус</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="4">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="4 из 5">★★★★<span class="stars-empty">☆</span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Брать можно, но мне не подходит, т.к. в составе содержится консервант. Для меня это не приемлемо, сам виноват, не прочитал описание товара перед покупкой. Поэтому беру в стеклянных бутылках меньшего объема, дороже, но без химии.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">традиционный вкус. довольны соотношением цена/объëм</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Ок!Проверен временем.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">07.04.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">очень понравилось вкус идеальный покупаю не первый раз</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">06.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Хороший соус. Покупала такой же раньше, но в магазинах. Доставка быстрая. Теперь буду здесь заказывать.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="5">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="5 из 5">★★★★★<span class="stars-empty"></span></span></span>
+        <span class="review-date">06.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">обычный соус</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">06.04.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">слишком резкий</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">31.03.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> совсем не тот вкус и запах,что был раньше</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">25.03.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">По сравнению с остальными, у это соевого соуса отвратительный вкус</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">22.03.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Очень сильный и вкус не похож на сенсой.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="2">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="2 из 5">★★<span class="stars-empty">☆☆☆</span></span></span>
+        <span class="review-date">19.03.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-text">Очень поздно поступил</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/465092261/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">18.03.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-text">Аромата нет. Не советую к покупке</p><p class="review-pros"><span>Плюсы:</span> Упаковка хорошая</p><p class="review-cons"><span>Минусы:</span> Очень слабый, разбавленный</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="2">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="2 из 5">★★<span class="stars-empty">☆☆☆</span></span></span>
+        <span class="review-date">18.03.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-pros"><span>Плюсы:</span> Соус классный</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">17.03.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Прислали не тот товар</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">15.03.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> ОЧЕНЬ СОЛЕНЫЙ</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">06.03.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">очень соленый.Не довольна</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">04.03.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Сперва доставка переносится на непонятную дату. Причину не указали. Потом пишут товар отменен со стороны продавца( хотя по действующей ссылке товар есть в наличии и можно заказать. Но новая цена уже на подорожали на 63%…..</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">03.03.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-text">Соус очень сильно пересолен. Не пригоден к употреблению.</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/25533138/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">27.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Вкус не очень</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/524360128/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">22.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-pros"><span>Плюсы:</span> Соус не плохой, почувствовал его сразу на пункте выдачи, так как целостность упаковки было повреждено, скорее всего вовремя сборки товара, повреждённую упаковку упаковали дважды и отправили. Возвращать не стали так как уже под этот соус были куплены продукты к праздничному столу.</p><p class="review-cons"><span>Минусы:</span> Повреждена упаковка соус растёкся руки и стол в пункте выдачи были испачканы.</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/650013620/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">20.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Не острый, сладкий.</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">19.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Пришло 3, а не 4 бутылки</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">19.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-pros"><span>Плюсы:</span> Норм все вкусно</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/877355932/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">16.02.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Нет вкуса и аромата</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="2">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="2 из 5">★★<span class="stars-empty">☆☆☆</span></span></span>
+        <span class="review-date">09.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-pros"><span>Плюсы:</span> Желейный соус, не вкусный</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">08.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Срок годности до сентября</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/270104388/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">06.02.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">Обманули. Прислали другой соус: содержание белка 2,5 % вместо 3,5 %. Наклейка тоже другая.</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">02.02.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-text">Не такой, как привозят с доставкой, даже близко не похож. Дети вообще отказались есть роллы с ним. Нам тоже не понравился, соленый очень и горьковатый</p><p class="review-pros"><span>Плюсы:</span> Не такой как думали</p><p class="review-cons"><span>Минусы:</span> Очень соленый</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/246687802/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">01.02.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Слишком жидкий, не натуральный</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">01.02.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Прислали не то проверяйте</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/453396042/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">30.01.2026</span>
+        <span class="review-sku">1 л</span>
+      </header>
+      <p class="review-text">товар пришёл ,срок годности месяц</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sous-soevyy-sen-soy-klassicheskiy-1-l-138134138/?at=Z8tXRRojrf6KB9gsQzGGwLSvYGQEACEqZB1zINERqPO" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="ozon" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#005bff; color:#ffffff">Ozon</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">27.01.2026</span>
+        <span class="review-sku">250 мл</span>
+      </header>
+      <p class="review-text">Впервые купила этой марки. До этого пробовала кикоман и вкусвил, были норм. Не видела, чтобы соевый соус пенился… По запаху не приятный и нисколько не напоминает соев.соус, желания попробовать не вызывает. Походу забродил, хотя дата изг.свежая</p>
+      <a class="review-source" href="https://www.ozon.ru/product/sen-soy-soevyy-sous-klassicheskiy-250-ml-138134134/" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">26.01.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-cons"><span>Минусы:</span> Такой же продают в *** он беспонтовый</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="1">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="1 из 5">★<span class="stars-empty">☆☆☆☆</span></span></span>
+        <span class="review-date">24.01.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-text">Второй раз не брал бы.</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    <article class="review" data-platform="wb" data-rating="3">
+      <header class="review-head">
+        <span class="review-badge" style="background:#cb11ab; color:#ffffff">WB</span>
+        <span class="review-stars"><span class="stars" aria-label="3 из 5">★★★<span class="stars-empty">☆☆</span></span></span>
+        <span class="review-date">19.01.2026</span>
+        <span class="review-sku">280 мл</span>
+      </header>
+      <p class="review-text">Соус более-менее. У него есть хоть какой-то вкус и не так много соли.</p>
+      <a class="review-source" href="https://www.wildberries.ru/catalog/565920402/detail.aspx" target="_blank" rel="noopener">источник →</a>
+    </article>
+    
+    </div>
+  </section>
+
+  <footer>
+    Sen Soy review dashboard · сгенерировано 08.04.2026 22:39 · sqlite: reviews.db
+  </footer>
+</div>
+<script>
+(function() {
+  const chips = document.querySelectorAll('.feed-toolbar .chip');
+  const reviews = document.querySelectorAll('.feed .review');
+  let activePlatform = 'all';
+  let activeRating = 'all';
+
+  function applyFilter() {
+    reviews.forEach(el => {
+      const matchPlat = activePlatform === 'all' || el.dataset.platform === activePlatform;
+      const matchRating = activeRating === 'all' || el.dataset.rating === activeRating;
+      el.style.display = (matchPlat && matchRating) ? '' : 'none';
+    });
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const group = chip.dataset.group;
+      document.querySelectorAll('.chip[data-group="' + group + '"]').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      if (group === 'platform') activePlatform = chip.dataset.platform;
+      if (group === 'rating') activeRating = chip.dataset.rating;
+      applyFilter();
+    });
+  });
+})();
+</script>
+</body>
+</html>
